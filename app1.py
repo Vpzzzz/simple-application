@@ -5,25 +5,20 @@ from wordcloud import WordCloud
 
 st.set_page_config(page_title="CSV Visualizer", page_icon="📊")
 st.title("CSV Data Visualizer")
-
-
 uploaded_file = st.file_uploader("Upload a CSV file", type="csv")
 
 if uploaded_file is None:
     st.stop()  
-
 df = pd.read_csv(uploaded_file)
 
 numeric_cols = df.select_dtypes(include="number").columns.tolist()
 categorical_cols = []
 text_cols = []
-
 for col in df.select_dtypes(exclude="number").columns:
     if df[col].nunique() <= 20:
         categorical_cols.append(col)
     else:
         text_cols.append(col)
-
 st.header("Data")
 st.write(f"{df.shape[0]} rows, {df.shape[1]} columns")
 st.dataframe(df)
