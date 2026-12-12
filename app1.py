@@ -6,7 +6,7 @@ from wordcloud import WordCloud
 st.set_page_config(page_title="CSV Visualizer", page_icon="📊")
 st.title("CSV Data Visualizer")
 
-st.markdown(
+st.write(
     """
 A simple web application that lets you upload a CSV file and visualize the data.
 """
