@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -6,8 +8,8 @@ from wordcloud import WordCloud
 st.set_page_config(page_title="CSV Visualizer", page_icon="📊")
 st.title("CSV Data Visualizer")
 
-
 uploaded_file = st.file_uploader("Upload a CSV file", type="csv")
+use_sample = st.toggle("No file? Try it with sample data")
 
 st.markdown(
     """
@@ -15,10 +17,14 @@ A simple web application that lets you upload a CSV file and visualize the data.
 """
 )
 
-if uploaded_file is None:
-    st.stop()  
+if uploaded_file is not None:
+    source = uploaded_file
+elif use_sample:
+    source = Path(__file__).parent / "sample.csv"
+else:
+    st.stop()
 
-df = pd.read_csv(uploaded_file)
+df = pd.read_csv(source)
 
 numeric_cols = df.select_dtypes(include="number").columns.tolist()
 categorical_cols = []
@@ -47,6 +53,7 @@ if numeric_cols:
         "Max": values.max(),
         "Std": values.std(),
     }
+
     for card, (label, value) in zip(st.columns(len(stats)), stats.items()):
         card.metric(label, "-" if pd.isna(value) else f"{value:,.2f}".rstrip("0").rstrip("."))
 
