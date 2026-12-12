@@ -9,10 +9,6 @@ st.title("CSV Data Visualizer")
 st.markdown(
     """
 A simple web application that lets you upload a CSV file and visualize the data.
-
-- Generate interactive charts for numerical and categorical columns.
-- Generate word clouds for columns containing text.
-- Explore the uploaded data through a simple, user-friendly interface.
 """
 )
 
