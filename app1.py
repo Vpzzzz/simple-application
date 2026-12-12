@@ -5,8 +5,18 @@ from wordcloud import WordCloud
 
 st.set_page_config(page_title="CSV Visualizer", page_icon="📊")
 st.title("CSV Data Visualizer")
-uploaded_file = st.file_uploader("Upload a CSV file", type="csv")
 
+st.markdown(
+    """
+A simple web application that lets you upload a CSV file and visualize the data.
+
+- Generate interactive charts for numerical and categorical columns.
+- Generate word clouds for columns containing text.
+- Explore the uploaded data through a simple, user-friendly interface.
+"""
+)
+
+uploaded_file = st.file_uploader("Upload a CSV file", type="csv")
 if uploaded_file is None:
     st.stop()  
 df = pd.read_csv(uploaded_file)
